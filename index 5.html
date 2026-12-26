@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b46">
+  <title>AFG AI Global - My Personal AI Application</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#f3f7ff;color:#10234a;font-family:Arial,sans-serif}
+    header{background:linear-gradient(135deg,#06183d,#0758b8);color:white;text-align:center;padding:22px 14px 28px}
+    .brand{max-width:780px;margin:auto} .logo{width:min(100%,560px);height:auto;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 10px 30px #00143c66}
+    h1{font-size:clamp(23px,5vw,34px);margin:8px 0} .sub{margin:0;color:#dceaff}
+    main{width:min(760px,94%);margin:24px auto}
+    .panel{background:white;border-radius:18px;padding:18px;box-shadow:0 6px 24px #163d7517}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+    select,button,textarea{font:inherit;border-radius:12px;border:1px solid #cbd8ee;padding:11px}
+    select{background:#fff;color:#10234a} button{cursor:pointer;border:0;background:#0758b8;color:white;font-weight:bold}
+    button.secondary{background:#e8f1ff;color:#0750a5}
+    #chat{min-height:220px;max-height:440px;overflow:auto;background:#f7faff;border:1px solid #e0e9f7;border-radius:14px;padding:12px;margin-bottom:12px}
+    .msg{padding:11px 13px;border-radius:13px;margin:8px 0;white-space:pre-wrap;line-height:1.55;max-width:92%}
+    .user{background:#dcecff;margin-right:auto} .bot{background:#e9f7ef;margin-left:auto}
+    .compose{display:flex;gap:8px;align-items:stretch} textarea{resize:vertical;min-height:54px;flex:1;min-width:0}
+    .hint{color:#64748b;font-size:13px;margin-top:12px;line-height:1.6}
+    @media(max-width:520px){.compose{flex-wrap:wrap}.compose textarea{flex-basis:100%}.compose button{flex:1}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="logo" src="logo.png" alt="AFG AI Global logo">
+    <h1>AFG AI Global</h1>
+    <p class="sub">My Personal AI Application</p>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div class="bar">
+      <label for="language">ژبه:</label>
+      <select id="language" aria-label="Language">
+        <option value="Pashto">پښتو</option>
+        <option value="Dari">دري</option>
+        <option value="Arabic">العربية</option>
+        <option value="English">English</option>
+      </select>
+      <button class="secondary" id="newChat" type="button">نوې خبرې</button>
+    </div>
+    <div id="chat" aria-live="polite">
+      <div class="msg bot">سلام! زه د AFG AI Global مرستیال یم. څه مرسته درسره وکړم؟</div>
+    </div>
+    <div class="compose">
+      <textarea id="message" placeholder="خپله پوښتنه دلته ولیکئ..." rows="2"></textarea>
+      <button id="voice" class="secondary" type="button" title="Voice input">🎙️</button>
+      <button id="send" type="button">ولېږه</button>
+    </div>
+    <p class="hint">یادونه: غږیزه لیکنه یوازې په هغو براوزرونو کې کار کوي چې Speech Recognition ملاتړ کوي.</p>
+  </section>
+</main>
+<script>
+const API_URL = "https://afg-ai-global-api.onrender.com/chat";
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+async function sendMessage() {
+  const message = input.value.trim();
+  if (!message || send.disabled) return;
+  addMessage(message, "user");
+  input.value = "";
+  send.disabled = true; send.textContent = "...");
+  const waiting = addMessage("ځواب ترلاسه کېږي...", "bot");
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({message, language: document.getElementById("language").value})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || data.error || "Server error: " + response.status);
+    waiting.textContent = data.reply || "ځواب ترلاسه نه شو.";
+  } catch (err) {
+    waiting.textContent = "بښنه غواړم، ستونزه رامنځته شوه: " + err.message;
+  } finally {
+    send.disabled = false; send.textContent = "ولېږه";
+  }
+}
+send.addEventListener("click", sendMessage);
+input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }});
+document.getElementById("newChat").addEventListener("click", () => {
+  chat.innerHTML = '<div class="msg bot">سلام! زه د AFG AI Global مرستیال یم. څه مرسته درسره وکړم؟</div>';
+});
+document.getElementById("voice").addEventListener("click", () => {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) { alert("ستاسو براوزر د غږیزې لیکنې ملاتړ نه کوي."); return; }
+  const rec = new SpeechRecognition();
+  const lang = document.getElementById("language").value;
+  rec.lang = ({Pashto:"ps-AF",Dari:"fa-AF",Arabic:"ar-SA",English:"en-US"})[lang] || "ps-AF";
+  rec.onresult = e => { input.value = e.results[0][0].transcript; };
+  rec.onerror = () => alert("غږ ونه پېژندل شو. بیا هڅه وکړئ.");
+  rec.start();
+});
+</script>
+</body>
+</html>
