@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769e0">
+<title>AFG AI Global</title>
+<style>
+:root{--blue:#1769e0;--blue2:#0d4fb5;--pale:#edf5ff;--ink:#17243a;--muted:#64748b;--line:#dce7f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fd;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--blue);font-size:18px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#2584ff,#0750bd);display:grid;place-items:center;color:white;font-size:21px}
+button,select{font:inherit}.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:28px 16px 120px}.hero{text-align:center;padding:30px 12px 22px}.orb{width:70px;height:70px;border-radius:24px;background:linear-gradient(145deg,#2584ff,#0750bd);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 15px;box-shadow:0 12px 28px #1769e033}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 8px;color:#123f82}.sub{color:var(--muted);margin:0;font-size:15px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#31547e;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #12345a0a;overflow:hidden}
+.chathead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.status{font-size:12px;color:#16834d}.messages{min-height:230px;padding:20px;display:flex;flex-direction:column;gap:14px}.welcome{background:var(--pale);border:1px solid #d7e8ff;border-radius:16px;padding:15px;line-height:1.8;max-width:90%}.bubble{padding:12px 15px;border-radius:16px;line-height:1.7;max-width:88%;white-space:pre-wrap}.user{background:var(--blue);color:white;align-self:flex-start;border-bottom-left-radius:5px}.assistant{background:#f0f4fa;align-self:flex-end;border-bottom-right-radius:5px}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px;align-items:center}.composer input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfdff;outline:none}.composer input:focus{border-color:var(--blue)}.send,.tool{border:0;border-radius:12px;padding:12px 14px;cursor:pointer}.send{background:var(--blue);color:#fff;font-weight:700}.tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}.tool{background:#f0f6ff;color:#1959ae;border:1px solid #dceaff;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}.feature b{display:block;margin-bottom:5px}.feature span{font-size:13px;color:var(--muted);line-height:1.6}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:16px 4px}.admin{margin-top:18px;text-align:center}.admin button{background:white;border:1px solid var(--line);color:#31547e;border-radius:10px;padding:9px 14px}
+footer{text-align:center;color:#8492a6;font-size:12px;padding:20px}
+@media(min-width:650px){.features{grid-template-columns:repeat(4,minmax(0,1fr))}.messages{min-height:280px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><span>AFG AI Global</span></div>
+<select class="lang" id="lang" aria-label="Language"><option value="ps">پښتو</option><option value="fa">دري</option><option value="ar">العربية</option><option value="en">English</option></select></header>
+<main>
+<section class="hero"><div class="orb">✦</div><h1 id="headline">ستاسو شخصي هوښیار مرستیال</h1><p class="sub" id="tagline">پوښتنې وکړئ، زده کړه وکړئ او خپل نظرونه په عمل بدل کړئ.</p>
+<div class="chips"><span class="chip">🌍 څو ژبې</span><span class="chip">🤖 هوښیار مرستیال</span><span class="chip">🎤 غږ</span><span class="chip">🖼️ انځورونه</span></div></section>
+<section class="panel"><div class="chathead"><strong id="chatTitle">نوې خبرې</strong><span class="status">● <span id="statusText">ډیزاین چمتو دی</span></span></div>
+<div class="messages" id="messages"><div class="welcome" id="welcome">سلام! زه د AFG AI Global د خبرو اترو مخ یم. خپله پوښتنه لاندې ولیکئ. د رښتیني AI ځوابونو لپاره به وروسته خوندي AI خدمت ونښلوو.</div></div>
+<div class="composer"><input id="prompt" type="text" placeholder="خپله پوښتنه دلته ولیکئ..." autocomplete="off"><button class="send" id="send">لېږل</button></div>
+<div class="tools"><button class="tool" id="voice">🎤 غږیزه لیکنه</button><button class="tool" id="image">🖼️ د انځور جوړول</button><button class="tool" id="clear">🗑️ نوې خبرې</button></div></section>
+<div class="features">
+<div class="feature"><b>🤖 AI چټ</b><span>له هوښیار مرستیال سره خبرې.</span></div>
+<div class="feature"><b>🎤 غږیزې خبرې</b><span>د غږ د کارولو لپاره چمتو ډیزاین.</span></div>
+<div class="feature"><b>🖼️ انځورونه</b><span>د انځور جوړولو خدمت به وروسته ونښلول شي.</span></div>
+<div class="feature"><b>👤 حساب او Admin</b><span>د کارن او مدیر خوندي سیستم به جوړېږي.</span></div>
+</div>
+<div class="admin"><button id="admin">🔐 د Admin برخه (تر جوړېدو لاندې)</button></div>
+<p class="note">دا اوس د AFG AI Global لومړنی مخ دی؛ لا له رښتیني AI، حسابونو او ډیټابېس سره نه دی نښلول شوی.</p>
+</main><footer>© 2026 AFG AI Global</footer>
+<script>
+const translations={
+ps:{h:"ستاسو شخصي هوښیار مرستیال",t:"پوښتنې وکړئ، زده کړه وکړئ او خپل نظرونه په عمل بدل کړئ.",ct:"نوې خبرې",st:"ډیزاین چمتو دی",w:"سلام! زه د AFG AI Global د خبرو اترو مخ یم. خپله پوښتنه لاندې ولیکئ. د رښتیني AI ځوابونو لپاره به وروسته خوندي AI خدمت ونښلوو.",ph:"خپله پوښتنه دلته ولیکئ...",send:"لېږل",voice:"🎤 غږیزه لیکنه",img:"🖼️ د انځور جوړول",clear:"🗑️ نوې خبرې",admin:"🔐 د Admin برخه (تر جوړېدو لاندې)",reply:"ستاسو پیغام ثبت شو. د رښتیني AI ځواب لپاره باید د AI خوندي Backend ونښلول شي."},
+fa:{h:"دستیار هوشمند شخصی شما",t:"سوال بپرسید، یاد بگیرید و ایده‌های خود را عملی کنید.",ct:"گفتگوی جدید",st:"طرح آماده است",w:"سلام! این صفحه گفتگوی AFG AI Global است. سوال خود را بنویسید. برای پاسخ واقعی هوش مصنوعی، بعداً باید سرویس امن AI وصل شود.",ph:"سوال خود را اینجا بنویسید...",send:"ارسال",voice:"🎤 ورودی صوتی",img:"🖼️ ساخت تصویر",clear:"🗑️ گفتگوی جدید",admin:"🔐 بخش مدیر (در حال ساخت)",reply:"پیام شما ثبت شد. برای پاسخ واقعی AI باید Backend امن متصل شود."},
+ar:{h:"مساعدك الذكي الشخصي",t:"اسأل وتعلّم وحوّل أفكارك إلى واقع.",ct:"محادثة جديدة",st:"التصميم جاهز",w:"مرحباً! هذه واجهة المحادثة لـ AFG AI Global. اكتب سؤالك أدناه. سنربط خدمة ذكاء اصطناعي آمنة لاحقاً للحصول على إجابات حقيقية.",ph:"اكتب سؤالك هنا...",send:"إرسال",voice:"🎤 إدخال صوتي",img:"🖼️ إنشاء صورة",clear:"🗑️ محادثة جديدة",admin:"🔐 لوحة الإدارة (قيد الإنشاء)",reply:"تم تسجيل رسالتك. نحتاج إلى ربط Backend آمن للحصول على إجابة AI حقيقية."},
+en:{h:"Your personal AI assistant",t:"Ask questions, learn, and turn your ideas into action.",ct:"New chat",st:"Design ready",w:"Hello! This is the AFG AI Global chat interface. Type your question below. A secure AI service will be connected later for real AI answers.",ph:"Type your question here...",send:"Send",voice:"🎤 Voice input",img:"🖼️ Create image",clear:"🗑️ New chat",admin:"🔐 Admin area (coming soon)",reply:"Your message was added. A secure AI backend must be connected for real AI answers."}
+};
+let lang="ps";const $=id=>document.getElementById(id);
+function setLang(v){lang=v;const x=translations[v];document.documentElement.lang=v;document.documentElement.dir=v==="en"?"ltr":"rtl";$("headline").textContent=x.h;$("tagline").textContent=x.t;$("chatTitle").textContent=x.ct;$("statusText").textContent=x.st;$("welcome").textContent=x.w;$("prompt").placeholder=x.ph;$("send").textContent=x.send;$("voice").textContent=x.voice;$("image").textContent=x.img;$("clear").textContent=x.clear;$("admin").textContent=x.admin}
+$("lang").addEventListener("change",e=>setLang(e.target.value));
+function send(){const v=$("prompt").value.trim();if(!v)return;const a=document.createElement("div");a.className="bubble user";a.textContent=v;$("messages").appendChild(a);$("prompt").value="";const b=document.createElement("div");b.className="bubble assistant";b.textContent=translations[lang].reply;$("messages").appendChild(b);b.scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("send").addEventListener("click",send);$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("clear").addEventListener("click",()=>{$("messages").innerHTML="";const w=document.createElement("div");w.className="welcome";w.textContent=translations[lang].w;$("messages").appendChild(w)});
+$("voice").addEventListener("click",()=>{if(!("webkitSpeechRecognition"in window||"SpeechRecognition"in window)){alert("ستاسو براوزر د غږیزې لیکنې ملاتړ نه کوي.");return}const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();r.lang=lang==="ps"?"ps-AF":lang==="fa"?"fa-IR":lang==="ar"?"ar-SA":"en-US";r.onresult=e=>$("prompt").value=e.results[0][0].transcript;r.start()});
+$("image").addEventListener("click",()=>alert("د انځور جوړولو خدمت لا نه دی نښلول شوی."));
+$("admin").addEventListener("click",()=>alert("د Admin خوندي برخه به د Backend او د مالک د حساب له جوړېدو وروسته فعاله شي."));
+</script></body></html>
