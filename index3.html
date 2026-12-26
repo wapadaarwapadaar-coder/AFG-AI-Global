@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769e0">
+  <title>AFG AI Global</title>
+  <style>
+    :root{--blue:#1769e0;--blue2:#0d4fb5;--ink:#17243b;--muted:#66758c;--bg:#f3f7ff;--line:#e2eaf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(145deg,#eaf2ff,#f8fbff 55%,#eef5ff);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+    .wrap{max-width:1000px;margin:auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--blue)}
+    .logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#2684ff,#0b4eb4);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 20px #1769e033}
+    select,button,textarea{font:inherit}
+    select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:white;color:var(--ink)}
+    .hero{text-align:center;padding:22px 10px 25px}
+    h1{font-size:clamp(28px,5vw,43px);margin:0 0 10px;color:#123d83}
+    .hero p{color:var(--muted);margin:0 auto 18px;max-width:650px;line-height:1.8}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+    .chip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:#31547f;font-size:14px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #1c4d8d12;overflow:hidden}
+    .panelhead{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .panelhead strong{color:#174d9b}
+    .status{font-size:12px;color:#16834a;background:#eaf9f0;border-radius:30px;padding:6px 10px}
+    #chat{height:min(48vh,470px);min-height:280px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fbfdff}
+    .msg{max-width:85%;padding:12px 15px;border-radius:17px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+    .bot{align-self:flex-start;background:#edf4ff;border:1px solid #dce9fc;border-top-left-radius:5px}
+    .user{align-self:flex-end;background:var(--blue);color:#fff;border-top-right-radius:5px}
+    .composer{padding:15px;border-top:1px solid var(--line);background:#fff}
+    .inputrow{display:flex;gap:9px;align-items:stretch}
+    textarea{flex:1;resize:vertical;min-height:52px;max-height:150px;border:1px solid #d8e3f2;border-radius:14px;padding:13px;outline:none;line-height:1.5}
+    textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e018}
+    button{border:0;border-radius:13px;padding:0 18px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+    button:hover{background:var(--blue2)}button:disabled{opacity:.55;cursor:not-allowed}
+    .tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+    .tools button{background:#f0f5fd;color:#28558e;border:1px solid #dce7f6;padding:9px 12px;font-size:13px}
+    .tools button:hover{background:#e4efff}
+    .note{font-size:12px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center}
+    .feature b{display:block;color:#194f99;margin:4px 0}
+    .feature span{font-size:13px;color:var(--muted)}
+    footer{text-align:center;color:#8190a5;font-size:12px;padding:20px}
+    @media(max-width:600px){.wrap{padding:13px}.brand{font-size:17px}.logo{width:38px;height:38px}.panelhead{padding:13px}.msg{max-width:94%}.inputrow{flex-direction:column}.inputrow button{min-height:48px}.features{grid-template-columns:1fr}.hero{padding-top:12px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">✦</div><span>AFG AI Global</span></div>
+    <select id="language" aria-label="Language">
+      <option value="ps">پښتو</option><option value="fa">دري</option><option value="ar">العربية</option><option value="en">English</option>
+    </select>
+  </header>
+
+  <section class="hero">
+    <h1 id="headline">ستاسو شخصي هوښیار مرستیال</h1>
+    <p id="subtitle">پوښتنې وکړئ، زده کړه وکړئ او خپل نظرونه په عمل بدل کړئ.</p>
+    <div class="chips"><span class="chip">🌍 څو ژبې</span><span class="chip">🤖 هوښیار مرستیال</span><span class="chip">🎤 غږیزه لیکنه</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panelhead"><strong id="chatTitle">✦ له AFG AI Global سره خبرې</strong><span class="status" id="status">● آنلاین</span></div>
+    <div id="chat" aria-live="polite">
+      <div class="msg bot" id="welcome">سلام! زه د AFG AI Global مرستیال یم. خپله پوښتنه ولیکئ؛ اوس له حقیقي AI خدمت سره نښتی یم.</div>
+    </div>
+    <div class="composer">
+      <div class="inputrow">
+        <textarea id="message" rows="2" placeholder="خپله پوښتنه دلته ولیکئ..." aria-label="Message"></textarea>
+        <button id="send">ولېږه</button>
+      </div>
+      <div class="tools">
+        <button id="voice">🎤 غږیزه لیکنه</button>
+        <button id="clear">🗑️ نوې خبرې</button>
+      </div>
+      <p class="note" id="note">خپل پیغام ولیکئ او د لېږلو تڼۍ کېکاږئ. د ځواب لپاره انټرنېټ ته اړتیا ده.</p>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feature">🤖<b id="f1">AI چټ</b><span id="f1d">له هوښیار مرستیال سره خبرې.</span></div>
+    <div class="feature">🌐<b id="f2">څو ژبې</b><span id="f2d">په خپلې خوښې ژبه پوښتنې وکړئ.</span></div>
+    <div class="feature">🔒<b id="f3">خوندي اړیکه</b><span id="f3d">د AI کیلي په خوندي سرور کې ساتل کېږي.</span></div>
+  </div>
+  <footer>© 2026 AFG AI Global</footer>
+</div>
+<script>
+const API_URL = "https://afg-ai-global-api.onrender.com/chat";
+const translations = {
+  ps:{dir:"rtl",headline:"ستاسو شخصي هوښیار مرستیال",subtitle:"پوښتنې وکړئ، زده کړه وکړئ او خپل نظرونه په عمل بدل کړئ.",chatTitle:"✦ له AFG AI Global سره خبرې",status:"● آنلاین",welcome:"سلام! زه د AFG AI Global مرستیال یم. خپله پوښتنه ولیکئ؛ اوس له حقیقي AI خدمت سره نښتی یم.",placeholder:"خپله پوښتنه دلته ولیکئ...",send:"ولېږه",voice:"🎤 غږیزه لیکنه",clear:"🗑️ نوې خبرې",note:"خپل پیغام ولیکئ او د لېږلو تڼۍ کېکاږئ. د ځواب لپاره انټرنېټ ته اړتیا ده.",f1:"AI چټ",f1d:"له هوښیار مرستیال سره خبرې.",f2:"څو ژبې",f2d:"په خپلې خوښې ژبه پوښتنې وکړئ.",f3:"خوندي اړیکه",f3d:"د AI کیلي په خوندي سرور کې ساتل کېږي.",thinking:"ځواب چمتو کېږي...",error:"بښنه غواړم، اړیکه ستونزه لري. لږ وروسته بیا هڅه وکړئ.",voiceError:"ستاسو په براوزر کې غږیزه لیکنه نه ملاتړ کېږي."},
+  fa:{dir:"rtl",headline:"دستیار هوشمند شخصی شما",subtitle:"پرسش کنید، یاد بگیرید و ایده‌های خود را عملی سازید.",chatTitle:"✦ گفتگو با AFG AI Global",status:"● آنلاین",welcome:"سلام! من دستیار AFG AI Global هستم. پرسش خود را بنویسید؛ اکنون به هوش مصنوعی واقعی وصل هستم.",placeholder:"پرسش خود را اینجا بنویسید...",send:"ارسال",voice:"🎤 نوشتار صوتی",clear:"🗑️ گفتگوی جدید",note:"پیام خود را بنویسید و ارسال کنید. برای دریافت پاسخ به اینترنت نیاز است.",f1:"گفتگوی هوشمند",f1d:"با دستیار هوشمند گفتگو کنید.",f2:"چندزبانه",f2d:"به زبان دلخواه خود بپرسید.",f3:"اتصال امن",f3d:"کلید هوش مصنوعی در سرور امن نگهداری می‌شود.",thinking:"در حال آماده‌سازی پاسخ...",error:"متأسفانه ارتباط با مشکل روبرو شد. دوباره تلاش کنید.",voiceError:"مرورگر شما از نوشتار صوتی پشتیبانی نمی‌کند."},
+  ar:{dir:"rtl",headline:"مساعدك الذكي الشخصي",subtitle:"اطرح الأسئلة وتعلّم وحوّل أفكارك إلى واقع.",chatTitle:"✦ تحدث مع AFG AI Global",status:"● متصل",welcome:"مرحباً! أنا مساعد AFG AI Global. اكتب سؤالك؛ أنا متصل الآن بخدمة ذكاء اصطناعي حقيقية.",placeholder:"اكتب سؤالك هنا...",send:"إرسال",voice:"🎤 إدخال صوتي",clear:"🗑️ محادثة جديدة",note:"اكتب رسالتك واضغط إرسال. يلزم الاتصال بالإنترنت للحصول على الرد.",f1:"دردشة ذكية",f1d:"تحدث مع المساعد الذكي.",f2:"لغات متعددة",f2d:"اسأل بلغتك المفضلة.",f3:"اتصال آمن",f3d:"يتم حفظ مفتاح الذكاء الاصطناعي على الخادم بأمان.",thinking:"جارٍ إعداد الرد...",error:"حدثت مشكلة في الاتصال. حاول مرة أخرى.",voiceError:"المتصفح لا يدعم الإدخال الصوتي."},
+  en:{dir:"ltr",headline:"Your personal AI assistant",subtitle:"Ask questions, learn, and turn your ideas into action.",chatTitle:"✦ Chat with AFG AI Global",status:"● Online",welcome:"Hello! I am AFG AI Global. Send a message to chat with the live AI service.",placeholder:"Type your question here...",send:"Send",voice:"🎤 Voice typing",clear:"🗑️ New chat",note:"Type a message and press Send. An internet connection is required.",f1:"AI Chat",f1d:"Talk with your intelligent assistant.",f2:"Multilingual",f2d:"Ask questions in your preferred language.",f3:"Secure connection",f3d:"Your AI key is stored securely on the server.",thinking:"Preparing a reply...",error:"Connection problem. Please try again.",voiceError:"Voice typing is not supported in this browser."}
+};
+const $=id=>document.getElementById(id);
+let currentLang="ps";
+function setLanguage(lang){
+  currentLang=lang;const t=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
+  for(const id of ["headline","subtitle","chatTitle","status","welcome","send","voice","clear","note","f1","f1d","f2","f2d","f3","f3d"]) $(id).textContent=t[id];
+  $("message").placeholder=t.placeholder;
+}
+function addMessage(text,kind){const div=document.createElement("div");div.className="msg "+kind;div.textContent=text;$("chat").appendChild(div);$("chat").scrollTop=$("chat").scrollHeight;return div}
+async function sendMessage(){
+  const input=$("message");const message=input.value.trim();if(!message)return;
+  addMessage(message,"user");input.value="";$("send").disabled=true;
+  const pending=addMessage(translations[currentLang].thinking,"bot");
+  try{
+    const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.detail||"Request failed");
+    pending.textContent=data.reply||translations[currentLang].error;
+  }catch(err){pending.textContent=translations[currentLang].error;console.error(err)}
+  finally{$("send").disabled=false;input.focus();$("chat").scrollTop=$("chat").scrollHeight}
+}
+$("send").addEventListener("click",sendMessage);
+$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$("clear").addEventListener("click",()=>{$("chat").innerHTML="";addMessage(translations[currentLang].welcome,"bot")});
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+$("voice").addEventListener("click",()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){alert(translations[currentLang].voiceError);return}
+  const recognition=new SpeechRecognition();recognition.lang=({ps:"ps-AF",fa:"fa-IR",ar:"ar-SA",en:"en-US"})[currentLang];recognition.interimResults=false;
+  recognition.onresult=e=>{$("message").value=e.results[0][0].transcript;$("message").focus()};
+  recognition.onerror=()=>alert(translations[currentLang].voiceError);recognition.start();
+});
+setLanguage("ps");
+</script>
+</body>
+</html>
